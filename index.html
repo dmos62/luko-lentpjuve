@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="lt">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Luko lentpjūvė Braziūkuose (Kauno r.) – pjautinė mediena, malkos, biokuro ruošos ir technikos paslaugos." />
+  <title>Luko lentpjūvė | Mediena, malkos ir technikos paslaugos Braziūkuose</title>
+
+  <!-- Tailwind (latest via CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Alpine.js (tiny interactivity + templating via x-for) -->
+  <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    .container { max-width: 72rem; margin: 0 auto; padding: 0 1rem; }
+  </style>
+
+  <!-- Open Graph (placeholders) -->
+  <meta property="og:title" content="Luko lentpjūvė" />
+  <meta property="og:description" content="Pjautinė ir statybinė mediena, malkos, biokuro ruošos ir technikos paslaugos Braziūkuose (Kauno r.)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://example.com" />
+  <meta property="og:image" content="https://example.com/og-image.jpg" />
+
+  <!-- LocalBusiness schema (placeholders) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Luko lentpjūvė",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Braziūkai",
+      "addressRegion": "Kauno r.",
+      "addressCountry": "LT"
+    },
+    "telephone": "+37060000000",
+    "email": "info@example.com",
+    "url": "https://example.com",
+    "sameAs": ["https://facebook.com/your-page"]
+  }
+  </script>
+</head>
+
+<body x-data="site()" class="bg-slate-50 text-slate-900">
+  <!-- Header -->
+  <header x-data="{ open: false }" class="sticky top-0 z-50 border-b border-slate-200 bg-white/80 backdrop-blur">
+    <div class="container py-4 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-3">
+        <div class="h-10 w-10 rounded-2xl bg-slate-900 text-white grid place-items-center shadow-sm">
+          <span class="text-lg font-semibold">LL</span>
+        </div>
+        <div>
+          <div class="font-semibold leading-tight">Luko lentpjūvė</div>
+          <div class="text-xs text-slate-600">Braziūkai (Kauno r.)</div>
+        </div>
+      </a>
+
+      <!-- Desktop nav only on large screens (prevents mid-size squish) -->
+      <nav class="hidden lg:flex items-center gap-6 text-sm">
+        <template x-for="item in nav" :key="item.href">
+          <a class="hover:text-slate-900 text-slate-700" :href="item.href" x-text="item.label"></a>
+        </template>
+      </nav>
+
+      <div class="hidden lg:flex items-center gap-2">
+        <template x-for="c in quickContacts" :key="c.id">
+          <a
+            class="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium hover:bg-slate-50"
+            :href="c.href"
+            :target="c.external ? '_blank' : null"
+            :rel="c.external ? 'noreferrer' : null"
+            x-text="c.label"
+          ></a>
+        </template>
+        <a href="#kontaktai" class="inline-flex items-center justify-center rounded-xl bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700 shadow-sm">
+          Susisiekti
+        </a>
+      </div>
+
+      <button
+        class="lg:hidden inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm shadow-sm hover:bg-slate-50"
+        @click="open = !open"
+        :aria-expanded="open"
+        aria-controls="mobile-menu"
+        aria-label="Meniu"
+      >
+        <span x-text="open ? 'Uždaryti' : 'Meniu'"></span>
+      </button>
+    </div>
+
+    <!-- Mobile menu (used up to lg) -->
+    <div id="mobile-menu" x-show="open" x-transition class="lg:hidden border-t border-slate-200 bg-white">
+      <div class="container py-4 flex flex-col gap-2 text-sm">
+        <template x-for="item in nav" :key="item.href">
+          <a @click="open=false" class="rounded-lg px-3 py-2 hover:bg-slate-50" :href="item.href" x-text="item.label"></a>
+        </template>
+        <div class="pt-2 flex flex-wrap gap-2">
+          <template x-for="c in quickContacts" :key="c.id">
+            <a
+              class="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium hover:bg-slate-50"
+              :href="c.href"
+              :target="c.external ? '_blank' : null"
+              :rel="c.external ? 'noreferrer' : null"
+              x-text="c.label"
+            ></a>
+          </template>
+          <a @click="open=false" href="#kontaktai" class="inline-flex items-center justify-center rounded-xl bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700">
+            Susisiekti
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden">
+    <div class="absolute inset-0 bg-slate-900"></div>
+    <div class="absolute inset-0 opacity-20" aria-hidden="true">
+      <div class="h-full w-full" style="background-image: radial-gradient(circle at 20% 10%, rgba(16,185,129,.7), transparent 35%), radial-gradient(circle at 90% 30%, rgba(56,189,248,.6), transparent 35%), radial-gradient(circle at 60% 90%, rgba(251,191,36,.5), transparent 40%);"></div>
+    </div>
+
+    <div class="relative container py-14 sm:py-18">
+      <div class="max-w-3xl">
+        <p class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-sm text-white/90 ring-1 ring-white/15">
+          <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+          Mediena • Malkos • Technika
+        </p>
+
+        <h1 class="mt-5 text-3xl sm:text-5xl font-semibold tracking-tight text-white">Luko lentpjūvė</h1>
+        <p class="mt-3 text-base sm:text-lg text-white/80">
+          Pjautinė / statybinė mediena pagal matmenis, malkos kurui, biokuro ruošos darbai,
+          7,5 t ekskavatoriaus paslaugos ir kelių greideriavimas.
+        </p>
+
+        <div class="mt-7 flex flex-col sm:flex-row gap-3">
+          <a href="#paslaugos" class="inline-flex items-center justify-center rounded-2xl bg-emerald-600 px-6 py-3 font-medium text-white hover:bg-emerald-700 shadow-sm">Paslaugos</a>
+          <a href="#kainos" class="inline-flex items-center justify-center rounded-2xl bg-white/10 px-6 py-3 font-medium text-white ring-1 ring-white/20 hover:bg-white/15">Kainos</a>
+          <a href="#kontaktai" class="inline-flex items-center justify-center rounded-2xl bg-white/10 px-6 py-3 font-medium text-white ring-1 ring-white/20 hover:bg-white/15">Kontaktai</a>
+        </div>
+
+        <p class="mt-6 text-sm text-white/70" x-text="heroNote"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services (signal-dense, minimal) -->
+  <section id="paslaugos" class="container py-14 sm:py-18">
+    <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight">Ką darome</h2>
+        <p class="mt-2 text-slate-600 max-w-2xl">Trys pagrindinės kryptys – aiškiai ir be pertekliaus.</p>
+      </div>
+      <a href="#kontaktai" class="inline-flex items-center justify-center rounded-2xl border border-slate-200 bg-white px-5 py-3 font-medium hover:bg-slate-50 shadow-sm">Užklausa</a>
+    </div>
+
+    <div class="mt-8 grid gap-5 md:grid-cols-3">
+      <template x-for="card in serviceBlocks" :key="card.title">
+        <div class="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+          <h3 class="text-lg font-semibold" x-text="card.title"></h3>
+          <p class="mt-2 text-sm text-slate-600" x-text="card.desc"></p>
+          <ul class="mt-4 space-y-2 text-sm text-slate-700">
+            <template x-for="(b, idx) in card.bullets" :key="idx">
+              <li class="leading-snug" x-text="'• ' + b"></li>
+            </template>
+          </ul>
+        </div>
+      </template>
+    </div>
+
+    <div class="mt-8 rounded-3xl bg-slate-900 p-6 text-white ring-1 ring-slate-800">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <div class="font-semibold">Kad greitai paskaičiuotume</div>
+          <div class="text-sm text-white/80">Parašykite: matmenys + kiekis + vieta + terminas.</div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <template x-for="c in quickContacts" :key="c.id">
+            <a
+              class="inline-flex items-center justify-center rounded-2xl bg-white/10 px-5 py-3 text-sm font-medium ring-1 ring-white/15 hover:bg-white/15"
+              :href="c.href"
+              :target="c.external ? '_blank' : null"
+              :rel="c.external ? 'noreferrer' : null"
+              x-text="c.label"
+            ></a>
+          </template>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Prices (compact, grouped) -->
+  <section id="kainos" class="bg-white border-y border-slate-200">
+    <div class="container py-14 sm:py-18">
+      <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight">Orientacinės kainos</h2>
+          <p class="mt-2 text-slate-600 max-w-3xl" x-text="pricesNote"></p>
+        </div>
+        <a href="#kontaktai" class="inline-flex items-center justify-center rounded-2xl bg-slate-900 px-5 py-3 font-medium text-white hover:bg-slate-800 shadow-sm">Gauti tikslią sąmatą</a>
+      </div>
+
+      <div class="mt-8 grid gap-5 lg:grid-cols-3">
+        <template x-for="group in priceGroups" :key="group.title">
+          <div class="rounded-3xl bg-slate-50 p-6 ring-1 ring-slate-200">
+            <h3 class="text-lg font-semibold" x-text="group.title"></h3>
+            <p class="mt-1 text-sm text-slate-600" x-text="group.sub"></p>
+            <div class="mt-4 space-y-3 text-sm">
+              <template x-for="row in group.rows" :key="row.item">
+                <div class="flex items-start justify-between gap-4">
+                  <div>
+                    <div class="font-medium" x-text="row.item"></div>
+                    <div class="text-slate-600" x-text="row.note"></div>
+                  </div>
+                  <div class="font-semibold whitespace-nowrap" x-text="row.from"></div>
+                </div>
+              </template>
+            </div>
+            <template x-if="group.foot">
+              <div class="mt-4 text-xs text-slate-500" x-text="group.foot"></div>
+            </template>
+          </div>
+        </template>
+      </div>
+
+      <div class="mt-8 text-xs text-slate-500" x-text="pricesFootnote"></div>
+    </div>
+  </section>
+
+  <!-- FAQ (replaces previous 'Kaip užsakyti' section) -->
+  <section id="duk" class="container py-14 sm:py-18">
+    <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight">DUK</h2>
+        <p class="mt-2 text-slate-600 max-w-2xl">Dažniausi klausimai. Jei jūsų klausimo nėra – parašykite.</p>
+      </div>
+      <a href="#kontaktai" class="inline-flex items-center justify-center rounded-2xl border border-slate-200 bg-white px-5 py-3 font-medium hover:bg-slate-50 shadow-sm">Paklausti</a>
+    </div>
+
+    <div class="mt-8 space-y-3">
+      <template x-for="faq in faqs" :key="faq.q">
+        <details class="group rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+          <summary class="cursor-pointer font-medium list-none flex items-center justify-between gap-4">
+            <span x-text="faq.q"></span>
+            <span class="text-slate-400 group-open:rotate-180 transition">▾</span>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600" x-text="faq.a"></p>
+        </details>
+      </template>
+    </div>
+
+    <div class="mt-8 rounded-3xl bg-slate-50 p-6 ring-1 ring-slate-200">
+      <div class="font-semibold">Greita užklausa</div>
+      <p class="mt-2 text-sm text-slate-700" x-text="faqBottomNote"></p>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="kontaktai" class="bg-slate-900">
+    <div class="container py-14 sm:py-18">
+      <div class="grid gap-8 lg:grid-cols-12 lg:items-start">
+        <div class="lg:col-span-6">
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-white">Kontaktai</h2>
+          <p class="mt-2 text-white/80" x-text="contactNote"></p>
+
+          <div class="mt-6 flex flex-wrap gap-2">
+            <template x-for="c in contacts" :key="c.id">
+              <a
+                class="inline-flex items-center justify-center rounded-2xl bg-white/10 px-5 py-3 text-sm font-medium text-white ring-1 ring-white/15 hover:bg-white/15"
+                :href="c.href"
+                :target="c.external ? '_blank' : null"
+                :rel="c.external ? 'noreferrer' : null"
+                x-text="c.long"
+              ></a>
+            </template>
+          </div>
+
+          <div class="mt-6 text-sm text-white/80">
+            <div class="font-medium text-white">Vieta</div>
+            <div>Braziūkai, Kauno r., Lietuva</div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="rounded-3xl bg-white p-6 shadow-xl ring-1 ring-slate-200">
+            <h3 class="text-lg font-semibold">Apie mus</h3>
+            <p class="mt-2 text-sm text-slate-700" x-text="about"></p>
+            <ul class="mt-4 space-y-2 text-sm text-slate-700">
+              <template x-for="(r, idx) in reasons" :key="idx">
+                <li x-text="'• ' + r"></li>
+              </template>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <footer class="mt-10 border-t border-white/10 pt-6 text-sm text-white/60 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <div>© <span x-text="year"></span> Luko lentpjūvė.</div>
+        <div class="flex flex-wrap gap-3">
+          <template x-for="item in footerLinks" :key="item.href">
+            <a class="hover:text-white" :href="item.href" x-text="item.label"></a>
+          </template>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+  <script>
+    function site() {
+      return {
+        year: new Date().getFullYear(),
+
+        nav: [
+          { label: 'Paslaugos', href: '#paslaugos' },
+          { label: 'Kainos', href: '#kainos' },
+          { label: 'DUK', href: '#duk' },
+          { label: 'Kontaktai', href: '#kontaktai' }
+        ],
+
+        footerLinks: [
+          { label: 'Paslaugos', href: '#paslaugos' },
+          { label: 'Kainos', href: '#kainos' },
+          { label: 'DUK', href: '#duk' },
+          { label: 'Kontaktai', href: '#kontaktai' }
+        ],
+
+        // Edit placeholders once.
+        contacts: [
+          {
+            id: 'phone',
+            href: 'tel:+37060000000',
+            external: false,
+            compact: 'Tel.',
+            long: '+370 600 00000'
+          },
+          {
+            id: 'email',
+            href: 'mailto:info@example.com',
+            external: false,
+            compact: 'El. paštas',
+            long: 'info@example.com'
+          },
+          {
+            id: 'facebook',
+            href: 'https://facebook.com/your-page',
+            external: true,
+            compact: 'Facebook',
+            long: 'Facebook / Messenger'
+          }
+        ],
+
+        quickContacts: [
+          { id: 'qc-phone', label: 'Skambinti', href: 'tel:+37060000000', external: false },
+          { id: 'qc-msg', label: 'Messenger', href: 'https://facebook.com/your-page', external: true }
+        ],
+
+        heroNote: 'Dirbame Kauno r. ir aplink. Pristatymas / atvykimas – pagal susitarimą.',
+
+        serviceBlocks: [
+          {
+            title: 'Mediena statyboms',
+            desc: 'Pjauname pagal matmenis ir paruošiame pagal poreikį.',
+            bullets: [
+              'Konstrukcinė mediena (tašai, sijos, gegnės, murlotai, lotai)',
+              'Lentos, lentjuostės (ūkio statiniams, tvoroms)',
+              'Džiovinimas / impregnavimas / obliavimas – pagal susitarimą',
+              'Pristatymas – pagal susitarimą'
+            ]
+          },
+          {
+            title: 'Malkos ir biokuras',
+            desc: 'Kuras namams ir tvarkymo darbai biokurui.',
+            bullets: [
+              'Skaldytos malkos (pvz., beržas, alksnis) – erdmetrais',
+              'Ilgiai pagal poreikį (pvz., 25–33 cm)',
+              'Pristatymas Kauno r. ir aplink',
+              'Sklypų/jaunuolynų valymai biokurui'
+            ]
+          },
+          {
+            title: 'Technikos paslaugos',
+            desc: 'Sunkioji technika smulkesniems ir vidutiniams darbams.',
+            bullets: [
+              'Ekskavatorius 7,5 t (kasimas, tranšėjos, planiravimas)',
+              'Kelių greideriavimas, lyginimas, remontas',
+              'Pagrindų paruošimas, teritorijų tvarkymas',
+              'Atvykimas / transportas – pagal atstumą'
+            ]
+          }
+        ],
+
+        pricesNote: 'Kainos pateiktos kaip „nuo“ – galutinė kaina priklauso nuo matmenų, kiekio, rūšies, paruošimo ir atstumo.',
+        pricesFootnote: '* Orientacinės kainos. Tikslų pasiūlymą pateiksime gavę jūsų poreikį (matmenys / kiekis / vieta / terminas).',
+
+        priceGroups: [
+          {
+            title: 'Mediena',
+            sub: 'Kainos už m³ (jei nenurodyta kitaip).',
+            rows: [
+              { item: 'Statybinė / konstrukcinė (pjautinė)', note: 'Eglė/pušis, pagal matmenis', from: 'nuo 230 € / m³' },
+              { item: 'Lentos (neobliuotos)', note: 'Storis/plotis pagal užsakymą', from: 'nuo 260 € / m³' },
+              { item: 'Obliuota ir/ar džiovinta', note: 'Priklauso nuo klasės ir drėgnumo', from: 'nuo 360 € / m³' }
+            ],
+            foot: 'Papildomai: džiovinimas nuo 30 € / m³, impregnavimas nuo 35 € / m³, obliavimas/kalibravimas nuo 40 € / m³.'
+          },
+          {
+            title: 'Malkos',
+            sub: 'Kainos už erdmetrį (erdm.).',
+            rows: [
+              { item: 'Beržinės skaldytos', note: 'Ilgiai pagal susitarimą', from: 'nuo 60 € / erdm.' },
+              { item: 'Alksninės skaldytos', note: 'Krosnims / katilams', from: 'nuo 50 € / erdm.' },
+              { item: 'Pristatymas', note: 'Kauno r. ir aplink', from: 'nuo 15 €' }
+            ],
+            foot: 'Min. užsakymas su pristatymu – nuo 2 erdm. (pagal susitarimą).'
+          },
+          {
+            title: 'Technika',
+            sub: 'Dažniausiai skaičiuojame valandomis.',
+            rows: [
+              { item: 'Ekskavatorius 7,5 t', note: 'Kasimas, tranšėjos, planiravimas', from: 'nuo 45 € / val.' },
+              { item: 'Kelių greideriavimas', note: 'Lyginimas, profiliavimas', from: 'nuo 55 € / val.' },
+              { item: 'Sklypų valymas biokurui', note: 'Krūmynai, atliekos', from: 'nuo 45 € / val.' }
+            ],
+            foot: 'Min. užsakymas dažniausiai 2 val. Atvykimas / transportas gali būti skaičiuojamas papildomai.'
+          }
+        ],
+
+        faqs: [
+          { q: 'Ar pristatote?', a: 'Taip, pristatymas galimas Kauno r. ir aplink. Kaina priklauso nuo atstumo ir kiekio.' },
+          { q: 'Ar galima pagal sąrašą / brėžinį?', a: 'Taip. Atsiųskite matmenis (storis × plotis × ilgis) ir kiekius – paruošime pasiūlymą.' },
+          { q: 'Kiek laiko trunka užsakymas?', a: 'Priklauso nuo apimties ir užimtumo. Parašykite terminą – pasakysime realų variantą.' },
+          { q: 'Ar kainos galutinės?', a: 'Puslapyje pateiktos orientacinės kainos „nuo“. Galutinė kaina skaičiuojama pagal konkrečius parametrus.' }
+        ],
+
+        faqBottomNote: 'Parašykite: ką reikia (pvz., tašai / malkos / ekskavatorius), matmenis, kiekį, vietą ir terminą. Atsakysime su kaina ir galimu laiku.',
+
+        contactNote: 'Greičiausia – telefonu arba per Messenger.',
+
+        about: 'Įsikūrę Braziūkuose (Kauno r.). Greitai suderiname poreikį, paruošiame užsakymą ir perduodame / pristatome pagal susitarimą. Svarbiausia – tikslūs matmenys, aiškus terminas ir sklandus bendravimas.',
+
+        reasons: [
+          'Greitas suderinimas telefonu / žinute',
+          'Pristatymas / atvykimas pagal susitarimą',
+          'Vienoje vietoje: mediena, malkos, technika'
+        ]
+      };
+    }
+  </script>
+</body>
+</html>
